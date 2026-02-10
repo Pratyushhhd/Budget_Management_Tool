@@ -6,30 +6,52 @@
     <title>Budget Management Tool</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <header>
-        <h1><i class="fas fa-wallet"></i> Budget Management Tool</h1>
+        <h1><i class="fas fa-wallet"></i> Budget Dashboard</h1>
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
     </header>
     
-    <div class="container">
-        <div class="summary-card">
-            <div class="summary-item income">
-                <i class="fas fa-plus-circle"></i>
-                <p>Total Income: $<span id="totalIncome">0.00</span></p>
-            </div>
-            <div class="summary-item expense">
-                <i class="fas fa-minus-circle"></i>
-                <p>Total Expenses: $<span id="totalExpenses">0.00</span></p>
-            </div>
-            <div class="summary-item balance">
-                <i class="fas fa-balance-scale"></i>
-                <p>Net Balance: $<span id="netBalance">0.00</span></p>
+    <div class="dashboard">
+        <!-- Summary Widgets -->
+        <div class="widget summary-widget">
+            <h3><i class="fas fa-chart-line"></i> Summary</h3>
+            <div class="summary-cards">
+                <div class="summary-item income">
+                    <i class="fas fa-plus-circle"></i>
+                    <p>Total Income: $<span id="totalIncome">0.00</span></p>
+                </div>
+                <div class="summary-item expense">
+                    <i class="fas fa-minus-circle"></i>
+                    <p>Total Expenses: $<span id="totalExpenses">0.00</span></p>
+                </div>
+                <div class="summary-item balance">
+                    <i class="fas fa-balance-scale"></i>
+                    <p>Net Balance: $<span id="netBalance">0.00</span></p>
+                </div>
             </div>
         </div>
         
-        <section class="add-entry">
-            <h2><i class="fas fa-plus"></i> Add Entry</h2>
+        <!-- Charts Widget -->
+        <div class="widget charts-widget">
+            <h3><i class="fas fa-chart-pie"></i> Visualizations</h3>
+            <div class="chart-container">
+                <div class="chart-item">
+                    <h4>Income vs Expenses</h4>
+                    <canvas id="budgetChart"></canvas>
+                </div>
+                <div class="chart-item">
+                    <h4>Expenses by Category</h4>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add Entry Widget -->
+        <div class="widget add-entry-widget">
+            <h3><i class="fas fa-plus"></i> Add New Entry</h3>
             <form id="entryForm" class="form-container">
                 <div class="form-group">
                     <label for="type">Type:</label>
@@ -52,18 +74,24 @@
                 </div>
                 <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Add Entry</button>
             </form>
-        </section>
+        </div>
         
-        <section class="filter-section">
-            <h2><i class="fas fa-filter"></i> Filter by Category</h2>
-            <select id="filterCategory">
-                <option value="">All Categories</option>
-            </select>
-            <button id="resetFilter" class="btn-secondary"><i class="fas fa-undo"></i> Show All</button>
-        </section>
+        <!-- Recent Entries Widget -->
+        <div class="widget recent-entries-widget">
+            <h3><i class="fas fa-list"></i> Recent Entries</h3>
+            <ul id="recentEntries"></ul>
+            <button id="viewAll" class="btn-secondary"><i class="fas fa-eye"></i> View All</button>
+        </div>
         
-        <section class="entries-section">
-            <h2><i class="fas fa-list"></i> Entries</h2>
+        <!-- Full Entries Table (Hidden by Default, Toggled) -->
+        <div id="fullEntriesSection" class="widget full-entries-widget" style="display: none;">
+            <h3><i class="fas fa-table"></i> All Entries</h3>
+            <div class="filter-section">
+                <select id="filterCategory">
+                    <option value="">All Categories</option>
+                </select>
+                <button id="resetFilter" class="btn-secondary"><i class="fas fa-undo"></i> Show All</button>
+            </div>
             <table id="entriesTable">
                 <thead>
                     <tr>
@@ -76,14 +104,17 @@
                 </thead>
                 <tbody id="entriesBody"></tbody>
             </table>
-        </section>
-        
-        <button id="resetBudget" class="btn-danger"><i class="fas fa-trash"></i> Reset Budget</button>
+            <button id="resetBudget" class="btn-danger"><i class="fas fa-trash"></i> Reset Budget</button>
+        </div>
     </div>
     
-    <footer>
-        <p><i class="fas fa-code"></i> Created by Pratyush Maharjan</p>
-    </footer>
+   <footer class="site-footer">
+    <p>
+        <i class="fas fa-code"></i>
+        © 2026 Pratyush Maharjan. All rights reserved.
+    </p>
+</footer>
+
     
     <script src="script.js"></script>
 </body>
